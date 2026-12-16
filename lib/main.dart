@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter5_hm1/core/di/service_locator.dart';
 import 'package:flutter5_hm1/news/ui/page/news_page.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await setupServiceLocator();
   runApp(const MyApp());
 }
 

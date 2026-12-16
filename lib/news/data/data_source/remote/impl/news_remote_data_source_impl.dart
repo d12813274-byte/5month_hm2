@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter5_hm1/news/data/data_source/remote/api/news_remote_data_source.dart';
 import 'package:flutter5_hm1/news/data/model/news_article_model.dart';
+import 'package:injectable/injectable.dart';
 
+@LazySingleton(as: NewsRemoteDataSource)
 class NewsRemoteDataSourceImpl implements NewsRemoteDataSource {
   NewsRemoteDataSourceImpl(this._dio);
 
@@ -18,7 +20,7 @@ class NewsRemoteDataSourceImpl implements NewsRemoteDataSource {
     required String from,
   }) async {
     final Response response = await _dio.get(
-      'https://newsapi.org/v2/everything',
+      'v2/everything',
       queryParameters: {
         'q': query,
         'from': from,
